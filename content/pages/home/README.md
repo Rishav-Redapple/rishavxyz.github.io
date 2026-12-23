@@ -1,42 +1,67 @@
 # Hi, I'm Rishav
+**Software engineer**
 
-JavaScript & Full-Stack Developer &bull; Systems & Web Internals
-
-## Summary
-
-JavaScript and full-stack developer with a deep curiosity for how things actually work under the hood — from browser rendering engines and hydration boundaries to TCP packet delivery, V8 memory allocation, and distributed backend architectures. Experienced in building production monoliths with end-to-end typed RPC contracts, high-throughput financial and attribution pipelines, and token-efficient developer tooling.
+[GitHub (Personal)](https://github.com/rishavxyz) | [GitHub (Work)](https://github.com/Rishav-Redapple) | [Lambda Calculus Playground](https://rishavxyz.github.io/lambdac)
 
 ---
 
-## Specialties
+I'm a software engineer with 2 years of experience building web applications and backend systems. Primarily focused on TypeScript, and Next.js, with hands-on experience in API design, database-backed systems, authentication, performance optimization, and security. Outside product work, I build developer tools and explore functional programming, parsers, and LLM workflows and token optimizations.
 
-- **Frameworks & Modern Web Rendering:** Deep mental model of how web frameworks operate and how pages are rendered. Comfortable across shallow routing, client-side SPAs, static site generation (SSG), hydration mechanics, React Server Components boundaries, and streaming in between.
-- **Networking & Data Transfer:** Practical, deep knowledge of network request mechanics: TCP handshakes, sliding windows, chunked data streaming (`Transfer-Encoding: chunked`), round-trip latency minimization (RTT), checksum verification, and resilient caching hierarchies.
-- **Modern CSS & Technical SEO:** Zero-dependency modern CSS, CSS grid/flexbox layouts, responsive design, Pico CSS, Core Web Vitals optimization, semantic HTML, and crawlable metadata architecture for clean indexing.
-- **Compilers, V8 & Memory Management:** Understanding how source code compiles down to bytecode and native machine code; V8 internals (Hidden Classes, Shapes, Inline Caching), Garbage Collection algorithms (Cheney scavenging, Mark-Sweep-Compact, Orinoco concurrent marking), and memory leak detection.
-- **Theory & Foundations:** A dabbler in lambda calculus (total noob, but deriving Church encodings and the Y Combinator for fun).
 
----
+## Experience
 
-## Projects
+**Web Developer @ Red Apple Technologies Pvt. Ltd. | *Jan 2025 - Present***
 
-### Personal
+### Bets2Win — B2B showcase for the company's games and remote gaming server (RGS)
 
-- **[rin](https://github.com/Rishav-Redapple/rin)** — _Reduced Interface Notation_  
-  A compact schema notation language with a hand-written TypeScript parser, runtime validator, and CLI. Cuts schema size and token counts by ~40% for LLM context windows while maintaining strict precision. Also supports JSON-to-Go struct generation.
-- **[http.fish](https://github.com/Rishav-Redapple/http.fish)** — _Fish Shell HTTP Client_  
-  A compact, ergonomic HTTP client for Fish shell built on top of `curl`. Features request context caching, JSON body parsing with jq/perl fallbacks, artifact dumping, dry-run curl previewing, and native completions.
-- **[flag.ts](https://github.com/Rishav-Redapple/flag.ts)** — _Minimalist Typed CLI Parser_  
-  A single-file, zero-dependency CLI argument parser inspired by Go's `flag` package and Tsoding's `flag.h`. Strongly typed, explicit, and uses an unconventional `/name:value` syntax with reactive `FlagRef<T>` pointers.
+*Tech Stack: Next.js, React, Hono, Drizzle ORM, PostgreSQL, TypeScript, Zod, shadcn/ui, Sharp, Motion*
 
-### Work & Production
+- Built a Turborepo monorepo spanning the public website, admin CMS, backend API, and shared schemas, enabling content and site-setting changes without application redeployments.
+- Designed a server-rendered, content-driven CMS with reusable block layouts, end-to-end typed Hono RPC, shared Zod validation, versioned cache invalidation, and rate-limited APIs.
+- Implemented structured rich-text rendering from Lexical AST nodes rather than raw string manipulation; built a content-addressed Sharp upload pipeline with LQIP and responsive image assets.
+- Delivered an accessible admin experience and polished public UI; the site was indexed by Google within a month and achieved desktop Lighthouse scores of 96 Performance, 98 Accessibility, 96 Best Practices, and 92 SEO, with 0 CLS in the measured run.
 
-- **Full-Stack Monolith (Admin + Web + Backend):** End-to-end monolithic web platform and admin panel. Backed by **Hono RPC** for fully type-safe API communication between frontend consumers, mobile clients, and backend services.
-- **Distributed Database Architecture:** High-throughput transactional data layer with structured read/write separation, caching tiers, and data integrity guarantees for high-traffic environments.
-- **Influencer & Creator Dashboard:** Production attribution and monetization system: client/server campaign tracking, write-time frozen revenue accounting, slab-based payouts with KYC verification, public/private campaign approval workflows, and automated tier-progression logic.
+### Playzhub — Gaming platform web frontend and administration
 
----
+*Tech Stack: Next.js, React, SWR, JWT, JavaScript*
+
+- Refactored a legacy, untested Next.js application by decomposing monolithic components, extracting nine header modals, and introducing lazy-loaded modules and shared request caching.
+- Improved loading performance through SWR and module-level caching with TTLs, in-flight request deduplication, and image optimization; reduced CLS to 0.03, raised Lighthouse Performance from 18 to 57, and approximately halved backend load.
+- Resolved recurring production issues across OTP/OAuth authentication, onboarding, persisted Redux state, and cache isolation, using defensive token gating and live API state to prevent stale UI and unnecessary unauthorized requests.
+- Identified and remediated a long-standing admin password-reset authentication bypass by introducing OTP and single-use token verification, rate-limiting safeguards, and audit visibility for suspicious activity.
+- Contributed to product and release architecture, including influencer campaign attribution and payout rules, tier/points progression, three-level admin RBAC with JWT role claims, feature flags, semantic-version release tags, and a cherry-pick hotfix workflow.
+
+### Playzhub Influencer Dashboard — Creator campaign, analytics, and payouts portal
+
+*Tech Stack: Next.js, React, TypeScript, shadcn/ui, Zod, Sharp, JWT*
+
+- Built the dashboard end-to-end with Next.js App Router, Server Actions, and strict TypeScript, including httpOnly JWT authentication, proxy-based route verification, campaign and referral management, tournament submissions, analytics, and profile/KYC workflows.
+- Created resilient API handling with a unified `fetcher` that recognizes business failures in HTTP 200 responses, alongside component error boundaries, explicit request states, defensive input normalization, and schema validation.
+- Designed payout and account-management experiences covering earnings, payment methods, tax thresholds, transaction history, and KYC states; documented temporary client-side workarounds where backend fields were not yet available.
+
+
+## My projects
+
+- **[Zero-dependency static site generator](https://github.com/rishavxyz/rishavxyz.github.io)**
+
+  Bun-based Markdown-to-HTML generator using built-in APIs (`Glob`, `HTMLRewriter`, and async I/O); powers this website, which scores 100 across all Lighthouse categories.
+
+- **[Lambda calculus interpreter](https://github.com/rishavxyz/lambdac)**
+
+  TypeScript parser and evaluator built with monadic functions `Maybe` and `Either`; parse failures are represented as values with line and column information. [Includes an online playground](https://rishavxyz.github.io/lambdac).
+
+- **[RIN (Reduced Interface Notation)](https://github.com/rishav-Redapple/rin)**
+
+  Converts JSON to a human-readable compact schema reducing LLM token count by ~40%; designed encode JSON data for LLM prompts. It can also generate TypeScript interfaces from JSON and vice-versa.
+
+- **[IST (Issue Tracker)](https://github.com/Rishav-Redapple/ist)**
+
+  Local-first, project-based CLI issue tracker with async codebase scanner that discovers TODO/FIXME comments using `Bun.file` API and synchronizes them with a local SQLite database. Uses a self-contained `tasks/` directory for decentralized, project-scoped storage. Features full CRUD operations, a JQL-like query language for filtering issues.
+
 
 ## Skills
 
-JavaScript · TypeScript · Bun · Node.js · Next.js · Hono (RPC) · React · REST & RPC API Design · TCP / HTTP Internals · V8 Runtime & GC · Modern CSS · PostgreSQL · MongoDB · Fish Shell
+- **Frontend:** React, Next.js, TypeScript, JavaScript, shadcn/ui, Accessibility
+- **Backend & Data:** Node.js, Bun, Hono, PostgreSQL, Drizzle ORM, Zod
+- **Engineering:** API design, JWT, RBAC, caching, performance optimization, security
+- **Other:** Functional programming, parsers, interpreters, Core Web Vitals, Lighthouse, Git
