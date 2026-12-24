@@ -120,7 +120,7 @@ Because the **Gamelist** layout pulls directly from this catalog, editors never 
 
 Each title also opens a dedicated **Game Detail** page across desktop and mobile. The hero banner, **Trailer** and **Play Demo** actions, **Game Specification** cards, screenshot carousel, and **Overview** copy all come together using the same CMS-backed layout approach—so every game looks rich and consistent without custom one-off page coding.
 
-![Bets2win Festive Bonanza game detail page across desktop and mobile views showing specifications, trailer and demo buttons, and overview carousel](./images/b2w-web-game-detail-page.webp)
+![Bets2win Festive Bonanza game detail page across desktop and mobile views showing specifications, trailer and demo buttons, and overview carousel](./images/b2w-web-game-detail.webp)
 
 ---
 
@@ -135,17 +135,20 @@ Some content belongs to the whole website rather than a single page. The **Site 
 
 ![Bets2win admin Site settings page covering branding, SEO defaults, logo uploads, age verification trigger, and footer credits](./images/b2w-admin-site-settings.webp)
 
-### Putting It All Together in the Footer
+---
 
-Just like regular pages, the footer is assembled from reusable sections—a trust highlight row, grouped navigation columns (**Links**, **Contacts**, **Legal**), an embedded **Enquiry Form** that feeds straight into the admin's Enquiries inbox, and the copyright and credits bar from Site settings.
+## 8. Performance & Lighthouse Scores
 
-![Live Bets2win footer showing the four-column expertise strip, grouped navigation links, legal links, enquiry form, and credits](./images/b2w-web-footer.webp)
+A CMS-driven site only feels great if the public frontend stays fast as content grows. Here are the Google PageSpeed Insights (Lighthouse) results for [bets2win.in](https://bets2win.in/), captured right after release—so these aren't the final, fully tuned numbers yet:
 
-Even the contact details and legal links stay in sync with the rest of the CMS, so updating an email, Telegram handle, or policy page updates every screen at once.
+- **Desktop:** **91** Performance, **98** Accessibility, **96** Best Practices, **92** SEO (`0.3 s` FCP, `0` CLS).
+- **Mobile:** **84** Performance, **93** Accessibility, **96** Best Practices, **92** SEO (`1.1 s` FCP, `0` CLS).
+
+![Side-by-side Google PageSpeed Insights reports for bets2win.in showing Desktop (91 Performance, 98 Accessibility, 96 Best Practices, 92 SEO) and Mobile (84 Performance, 93 Accessibility, 96 Best Practices, 92 SEO)](./images/b2w-web-lighthouse-score.webp)
 
 ---
 
-## 8. What Made This Approach Work
+## 9. What Made This Approach Work
 
 Looking back at building Bets2win, a few product choices mattered far more than any single piece of technology behind the scenes:
 
@@ -157,7 +160,7 @@ Looking back at building Bets2win, a few product choices mattered far more than 
 
 ---
 
-## 9. Summary
+## 10. Summary
 
 - Bets2win pairs an **admin control room** (Platform + CMS) with a sleek public showcase driven almost entirely by structured content.
 - Pages are built from **ordered, toggleable layouts**—Feature Card, Gamelist, Features, Rich Text, Hero, and Grid—picked visually and rearranged with drag and drop.
@@ -168,6 +171,6 @@ Looking back at building Bets2win, a few product choices mattered far more than 
 
 ---
 
-## 10. Conclusion
+## 11. Conclusion
 
 Building Bets2win taught me that the best CMS is not the one with the most knobs—it is the one that makes the right layout the easiest choice. By giving teams visual building blocks, smart links, safe deletion, and a single source of truth for games and branding, the site stays fast to update long after launch day.
