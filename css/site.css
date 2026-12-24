@@ -83,6 +83,7 @@ section.blog {
     height: auto;
     margin: 1.5rem auto;
     max-width: 100%;
+    cursor: zoom-in;
   }
   h1 > a:not(:hover) {
     --pico-underline: transparent;
@@ -93,6 +94,27 @@ section.blog {
     gap: 0.5rem;
     align-items: center;
     color: var(--pico-secondary);
+  }
+}
+
+html:has(dialog.lightbox[open]) {
+  overflow: hidden;
+}
+
+dialog.lightbox {
+  padding: 1rem;
+  cursor: zoom-out;
+  & img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 95vw;
+    max-height: 95dvh;
+    object-fit: contain;
+    border-radius: var(--pico-border-radius);
+  }
+  &::backdrop {
+    background: transparent;
   }
 }
 

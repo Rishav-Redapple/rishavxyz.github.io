@@ -69,6 +69,25 @@
         const changes = isdarkTheme(theme) ? 'light' : 'dark'
         setTheme(changes)
       }
+
+      ;(() => {
+        const blog = document.querySelector('section.blog')
+        if (!blog || !blog.querySelector('img')) return
+
+        const dlg = document.createElement('dialog')
+        const img = dlg.appendChild(document.createElement('img'))
+        dlg.className = 'lightbox'
+        dlg.addEventListener('click', () => dlg.close())
+        document.body.append(dlg)
+
+        blog.addEventListener('click', (e) => {
+          const target = e.target
+          if (!(target instanceof HTMLImageElement)) return
+          img.src = target.currentSrc || target.src
+          img.alt = target.alt
+          dlg.showModal()
+        })
+      })()
     </script>
   </body>
 </html>
