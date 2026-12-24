@@ -1,4 +1,4 @@
-import { rm } from 'node:fs/promises'
+import { rm, stat } from 'node:fs/promises'
 
 import type { BlogMetadata, PageMetadata } from './cli'
 import * as utils from './utils'
@@ -329,6 +329,27 @@ async function buildBlogs(css: string, navlinks: NavLink[], blogs: BlogItem[]): 
   return utils.Ok(oks.length + 1)
 }
 
+async function buildBlogImages(blogs: BlogItem[]): utils.IOResult<number> {
+  const copyOps: utils.IOResult<number>[] = []
+  const glob = new Bun.Glob('**/*')
+
+  for (const blog of blogs) {
+    const srcDir = utils.fjoin(DIRS.BLOGS, blog.dir, 'images')
+    const statRes = await utils.unwrap(() => stat(srcDir))
+    if (!statRes.ok || !statRes.value.isDirectory()) continue
+
+    const destDir = utils.fjoin(DIRS.BUILD, 'blogs', blog.slug, 'images')
+    for await (const rel of glob.scan(srcDir)) {
+      copyOps.push(utils.copy(utils.fjoin(srcDir, rel), utils.fjoin(destDir, rel)))
+    }
+  }
+
+  const results = await Promise.all(copyOps)
+  const [oks, errs] = utils.partition(results)
+  if (errs.length > 0) return utils.Err(errs[0]!)
+  return utils.Ok(oks.length)
+}
+
 async function build404(css: string, navlinks: NavLink[]): utils.IOResult<number> {
   const navlinkHtml = genNavLinks(navlinks)
   const copyright = utils.genCC()
@@ -534,6 +555,7 @@ const pipeline: Pipeline = {
     ctx.blogs = blogsRes.value
     return await buildBlogs(ctx.css, ctx.navlinks, ctx.blogs)
   },
+  'building blog images': (ctx) => buildBlogImages(ctx.blogs),
   'building rss feed': (ctx) => buildRSS(ctx.blogs),
   'building sitemap': (ctx) => buildSitemap(ctx.navlinks, ctx.blogs),
   'building misc files': buildMiscFiles,
