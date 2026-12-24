@@ -7,6 +7,7 @@ Built purely with Bun. Zero dependencies. Content first.
 You can read them on [my website](https://rishavxyz.github.io/blogs/) or right here on GitHub.
 
 <!-- bloglist:start -->
+- **[Building Bets2win: A CMS-First iGaming Showcase](https://rishavxyz.github.io/blogs/building-bets2win-cms/)** — Read it [on GitHub](content/blogs/2026-12-24-12-52/README.md).
 - **[I built a Lambda Calculus interpreter](https://rishavxyz.github.io/blogs/i-built-a-lambda-calculus-interpreter/)** — Read it [on GitHub](content/blogs/2026-12-07-12-33/README.md).
 - **[Why I Chose Svelte for Building a High-Performance, Heavy-Interaction Game HUD](https://rishavxyz.github.io/blogs/why-i-chose-svelte-for-building-a-high-performance-heavy-interaction-game-hud/)** — Read it [on GitHub](content/blogs/2026-11-19-06-36/README.md).
 - **[Functional programming basics](https://rishavxyz.github.io/blogs/functional-programming-basics/)** — Read it [on GitHub](content/blogs/2026-11-15-16-15/README.md).
