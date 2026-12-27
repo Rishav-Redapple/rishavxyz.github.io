@@ -209,6 +209,7 @@ async function buildPages(
         const snippet = latest
           ? `\n\n<div class="blog-list">\n${BlogCardMini({
               route: `/blogs/${latest.slug}/`,
+              slug: latest.slug,
               title: latest.title,
               datetime: latest.at,
               date: utils.fdate(latest.at),
@@ -284,11 +285,11 @@ async function buildBlogs(css: string, navlinks: NavLink[], blogs: BlogItem[]): 
     const date = utils.fdate(blog.at)
     const meta = [
       `<p class="meta">`,
-      `<time datetime="${blog.at}">`,
+      `<time datetime="${blog.at}" style="view-transition-name: blog-date-${blog.slug}">`,
       date,
       `</time>`,
       `<span>&bull;</span>`,
-      `<span>#${blog.category}</span>`,
+      `<span style="view-transition-name: blog-cat-${blog.slug}">#${blog.category}</span>`,
       `</p>`,
     ].join('')
 
@@ -296,6 +297,7 @@ async function buildBlogs(css: string, navlinks: NavLink[], blogs: BlogItem[]): 
       'section.blog h1': {
         // there must be only one h1 per blog
         element(h1) {
+          h1.setAttribute('style', `view-transition-name: blog-title-${blog.slug}`)
           h1.after(meta, { html: true })
         },
       },
@@ -311,6 +313,7 @@ async function buildBlogs(css: string, navlinks: NavLink[], blogs: BlogItem[]): 
     const card = String(
       BlogCard({
         route: `/blogs/${blog.slug}/`,
+        slug: blog.slug,
         title: blog.title,
         datetime: blog.at,
         date: utils.fdate(blog.at),

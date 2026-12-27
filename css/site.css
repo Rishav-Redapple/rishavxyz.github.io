@@ -3,6 +3,28 @@
   --pico-border-radius: .35rem;
 }
 
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(*) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+  }
+}
+
 :is(.site-footer, .site-header) {
   li {
     --pico-nav-element-spacing-vertical: 0;
@@ -100,9 +122,18 @@ html:has(dialog.lightbox[open]) {
 
 dialog.lightbox {
   padding: 1rem;
+  border: none;
+  outline: none;
+  background: transparent;
   cursor: zoom-out;
+  &:focus,
+  &:focus-visible {
+    outline: none;
+  }
   & img {
     display: block;
+    flex-shrink: 0;
+    margin: auto;
     width: auto;
     height: auto;
     max-width: 95vw;
@@ -113,6 +144,8 @@ dialog.lightbox {
   }
   &.zoomed {
     overflow: auto;
+    align-items: flex-start;
+    justify-content: flex-start;
     & img {
       max-width: none;
       max-height: none;

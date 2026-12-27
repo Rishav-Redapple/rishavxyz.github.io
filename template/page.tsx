@@ -14,28 +14,63 @@ const lightboxScript = `
     const blog = document.querySelector('section.blog')
     if (!blog || !blog.querySelector('img')) return
 
+    const vt = (fn) =>
+      document.startViewTransition
+        ? document.startViewTransition(fn)
+        : (fn(), { finished: Promise.resolve() })
+
     const dlg = document.createElement('dialog')
     const img = dlg.appendChild(document.createElement('img'))
     dlg.className = 'lightbox'
+    let activeThumb = null
+
+    function openDialog(target) {
+      activeThumb = target
+      target.style.viewTransitionName = 'lightbox-img'
+      vt(() => {
+        target.style.viewTransitionName = ''
+        img.src = target.currentSrc || target.src
+        img.alt = target.alt
+        img.style.viewTransitionName = 'lightbox-img'
+        dlg.showModal()
+      })
+    }
+
+    function closeDialog() {
+      if (!dlg.open) return
+      const thumb = activeThumb
+      activeThumb = null
+      vt(() => {
+        img.style.viewTransitionName = ''
+        if (thumb) thumb.style.viewTransitionName = 'lightbox-img'
+        dlg.close()
+        dlg.classList.remove('zoomed')
+        dlg.scrollTo(0, 0)
+      }).finished.finally(() => {
+        if (thumb) thumb.style.viewTransitionName = ''
+      })
+    }
+
     dlg.addEventListener('click', (e) => {
       if (e.target === img) {
         dlg.classList.toggle('zoomed')
+        if (!dlg.classList.contains('zoomed')) dlg.scrollTo(0, 0)
         return
       }
-      if (e.target === dlg) dlg.close()
+      if (e.target === dlg) closeDialog()
     })
-    dlg.addEventListener('close', () => {
-      dlg.classList.remove('zoomed')
-      dlg.scrollTo(0, 0)
+
+    dlg.addEventListener('cancel', (e) => {
+      e.preventDefault()
+      closeDialog()
     })
+
     document.body.append(dlg)
 
     blog.addEventListener('click', (e) => {
       const target = e.target
       if (!(target instanceof HTMLImageElement)) return
-      img.src = target.currentSrc || target.src
-      img.alt = target.alt
-      dlg.showModal()
+      openDialog(target)
     })
   }
   injectDialog()
@@ -157,7 +192,7 @@ export const Page = ({
             <ul>
               {raw(navlinks)}
               <li>
-                <a href="/?print=1" data-resume-print>
+                <a href="/?print-resume" data-print-resume>
                   Print my resume
                 </a>
               </li>

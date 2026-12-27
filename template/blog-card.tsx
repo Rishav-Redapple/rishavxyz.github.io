@@ -1,5 +1,6 @@
 export type BlogCardProps = {
   route: string
+  slug?: string
   title?: string
   datetime?: string
   date?: string
@@ -11,6 +12,7 @@ export type BlogCardProps = {
 
 export const BlogCard = ({
   route,
+  slug,
   title,
   datetime,
   date,
@@ -22,17 +24,34 @@ export const BlogCard = ({
   <article>
     {title && (
       <h2>
-        <a href={route}>{title}</a>
+        <a
+          href={route}
+          style={slug ? `view-transition-name: blog-title-${slug}` : undefined}
+        >
+          {title}
+        </a>
       </h2>
     )}
     {date && (
       <p>
-        <time datetime={datetime}>{date}</time>
+        <time
+          datetime={datetime}
+          style={slug ? `view-transition-name: blog-date-${slug}` : undefined}
+        >
+          {date}
+        </time>
       </p>
     )}
     {excerpt && <p>{excerpt}</p>}
     <footer>
-      {category && (<span data-cat>#{category}</span>)}
+      {category && (
+        <span
+          data-cat
+          style={slug ? `view-transition-name: blog-cat-${slug}` : undefined}
+        >
+          #{category}
+        </span>
+      )}
       <a href={route} role="button" class={ctaClass}>{ctaText}</a>
     </footer>
   </article>
@@ -40,11 +59,12 @@ export const BlogCard = ({
 
 export const BlogCardMini = ({
   route,
+  slug,
   title,
   datetime,
   date,
   category,
-}: Pick<BlogCardProps, 'route' | 'title' | 'datetime' | 'date' | 'category'>) => (
+}: Pick<BlogCardProps, 'route' | 'slug' | 'title' | 'datetime' | 'date' | 'category'>) => (
   <article data-theme="dark">
     <style>{`
       h3 { margin-top: 0; color: var(--pico-primary); }
@@ -56,17 +76,34 @@ export const BlogCardMini = ({
       {date && (
         <>
           {' | '}
-          <time datetime={datetime}>{date}</time>
+          <time
+            datetime={datetime}
+            style={slug ? `view-transition-name: blog-date-${slug}` : undefined}
+          >
+            {date}
+          </time>
         </>
       )}
     </p>
     {title && (
       <h3>
-        <a href={route}>{title}</a>
+        <a
+          href={route}
+          style={slug ? `view-transition-name: blog-title-${slug}` : undefined}
+        >
+          {title}
+        </a>
       </h3>
     )}
     <footer>
-      {category && <span data-cat>#{category}</span>}
+      {category && (
+        <span
+          data-cat
+          style={slug ? `view-transition-name: blog-cat-${slug}` : undefined}
+        >
+          #{category}
+        </span>
+      )}
       <a href={route} role="button" class="contrast">
         Read this blog
       </a>
