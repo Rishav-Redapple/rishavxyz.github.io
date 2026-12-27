@@ -6,7 +6,6 @@ node_modules/
 tests/
 test.ts
 package.json
-tsconfig.json
 bun*
 .env
 .env.*

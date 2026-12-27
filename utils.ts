@@ -265,11 +265,6 @@ export type MakePhldr<K extends string> = {
   [placeholder in `%%${K}%%`]: string
 }
 export type TemplPhldr = MakePhldr<string>
-export type EmptyCardPhldr = MakePhldr<'title' | 'description'>
-export type BlogCardPhldr = MakePhldr<
-  'route' | 'title' | 'datetime' | 'date' | 'excerpt' | 'category'
->
-export type PagePhldr = MakePhldr<'sitename' | 'css' | 'seo' | 'navlinks' | 'content' | 'copyright'>
 
 export async function genTempl(
   templname: string,
@@ -286,7 +281,3 @@ export async function genTempl(
   )
   return Ok(rendered)
 }
-
-export const genHtmlPage = (p: PagePhldr) => genTempl('page.html', p)
-export const genBlogCard = (p: BlogCardPhldr) => genTempl('blog-card.html', p)
-export const genEmptyCard = (p: EmptyCardPhldr) => genTempl('empty-card.html', p)

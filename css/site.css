@@ -29,15 +29,12 @@ a[target='_blank']::after {
   mask-size: contain;
 }
 
-#btnTheme {
-  padding: 0;
-  margin: 0;
-  border: none;
-  &:focus { box-shadow: none; }
-}
-
 main {
   margin-block: var(--pico-spacing);
+
+  img {
+    border-radius: var(--pico-border-radius);
+  }
 }
 
 h1,
@@ -83,7 +80,7 @@ section.blog {
     height: auto;
     margin: 1.5rem auto;
     max-width: 100%;
-    cursor: zoom-in;
+    cursor: pointer;
   }
   h1 > a:not(:hover) {
     --pico-underline: transparent;
@@ -112,6 +109,15 @@ dialog.lightbox {
     max-height: 95dvh;
     object-fit: contain;
     border-radius: var(--pico-border-radius);
+    cursor: zoom-in;
+  }
+  &.zoomed {
+    overflow: auto;
+    & img {
+      max-width: none;
+      max-height: none;
+      cursor: zoom-out;
+    }
   }
   &::backdrop {
     background: transparent;
@@ -131,7 +137,7 @@ dialog.lightbox {
     display: flex;
     flex-direction: column;
 
-    & h2 a[href]:not(:hover) {
+    & :is(h2,h3) a[href]:not(:hover) {
       --pico-underline: transparent;
     }
     & > footer {
@@ -155,6 +161,92 @@ dialog.lightbox {
   @media (width >=1440px) {
     &.grid {
       grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+[data-links-on='print'] {
+  display: none;
+}
+
+@media print {
+  .container {
+    max-width: none;
+    padding-inline: 0;
+    margin-inline: 0;
+  }
+
+  html.printing-resume {
+    --pico-font-size: 10pt;
+    --pico-line-height: 1.42;
+    --pico-spacing: 0.7rem;
+    --pico-typography-spacing-vertical: 0.55rem;
+    --pico-block-spacing-vertical: 0.7rem;
+
+    .site-header,
+    .site-footer,
+    body > hr,
+    main .blog-list,
+    [data-links-on='html'] {
+      display: none;
+    }
+
+    [data-links-on='print'] {
+      display: block;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    main {
+      margin: 0;
+      max-width: none;
+      padding: 0;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.2rem;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      margin-top: 1rem;
+      margin-bottom: 0.4rem;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      margin-top: 0.75rem;
+      margin-bottom: 0.25rem;
+      break-after: avoid;
+    }
+
+    p,
+    ul,
+    ol {
+      margin-bottom: 0.45rem;
+    }
+
+    ul,
+    ol {
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.25rem;
+      break-inside: avoid;
+    }
+
+    hr {
+      margin-block: 0.7rem;
+    }
+
+    a[target='_blank']::after {
+      display: none;
     }
   }
 }

@@ -8,22 +8,7 @@ This post walks through how Bets2win is put together—focusing on the editing e
 
 ---
 
-## 1. One Control Room for Platform and Content
-
-From the start, I split the admin dashboard into two clear groups in the sidebar:
-
-- **Platform:** Analytics & Overview, Categories, Games Catalog, Enquiries, and Admin Team.
-- **CMS:** Pages, Hero Carousel, Site settings, and Footer.
-
-That separation keeps daily operations simple. Anyone checking how games are performing sits right beside the tools to update a landing page, swap a hero banner, or adjust a footer link—no bouncing between disconnected tools.
-
-![Bets2win admin dashboard overview showing traffic metrics, top played games, visited routes, and sidebar navigation](./images/b2w-admin-home.webp)
-
-The landing overview brings live signals together at a glance: total game plays, total page views, published games versus drafts, and category counts. Below that sit leaderboards for top played titles, top visited routes, and category distribution, so content decisions can follow what visitors actually click and play.
-
----
-
-## 2. Leading With the Hero Carousel
+## Leading With the Hero Carousel
 
 The first thing visitors see on Bets2win is a full-bleed hero showcase designed to highlight flagship solutions—like the RGS architecture, game portfolio, or turnkey casino platform.
 
@@ -33,11 +18,11 @@ Every headline, accent color, bullet card, background visual, and CTA button in 
 
 ---
 
-## 3. Composing Pages Like Building Blocks
+## Composing Pages Like Building Blocks
 
 Rather than giving editors a giant blank document where spacing and typography easily drift off-brand, Bets2win treats every page as an ordered stack of **layouts**.
 
-Opening any page—such as **RGS Solutions** (`/rgs-solutions`)—presents two straightforward areas:
+Opening any page—such as **RGS Solutions**—presents two straightforward areas:
 
 1. **Page settings:** Title, URL slug, SEO description, and a single **Published** toggle.
 2. **Layouts:** The vertical stack of sections that make up the page, complete with drag handles to reorder, an **Active** status badge, quick edit and delete buttons, and an **Add new layout** slot at the bottom.
@@ -63,7 +48,7 @@ Because the picker only offers layouts designed for the Bets2win visual system, 
 
 ---
 
-## 4. Deep Editing Without Breaking the Design
+## Deep Editing Without Breaking the Design
 
 Good CMS forms balance freedom with guardrails. Inside a layout editor—here, the **Hero** section for RGS Solutions—editors can shape every meaningful detail while the website handles alignment, sizing, and responsiveness.
 
@@ -92,7 +77,7 @@ The small detail that saves the most headaches is the **Destination** picker. In
 
 ---
 
-## 5. Safety Rails When Things Change
+## Safety Rails When Things Change
 
 In a connected CMS, deleting a page isn't an isolated action—that page might be linked in the footer or attached to a CTA button on another landing page. Broken links quietly hurt trust and conversions.
 
@@ -104,7 +89,7 @@ Editors get a clear choice: **Cancel** to rethink the change, or **Delete & casc
 
 ---
 
-## 6. A Live Game Catalog Wired Into the CMS
+## A Live Game Catalog Wired Into the CMS
 
 Because Bets2win is an iGaming showcase, games are first-class content. The **Games Catalog** in the admin organizes every title with workflow tabs—**All**, **Published**, **Drafts**, **Featured**, and **Coming Soon**—alongside category filters and instant search.
 
@@ -114,7 +99,7 @@ Hovering over a game's metadata reveals the numbers operators care about—RTP, 
 
 ### One Source of Truth on the Web
 
-Because the **Gamelist** layout pulls directly from this catalog, editors never have to rebuild game cards manually when a new title ships. Flipping a game from Draft to Published automatically surfaces it in the **Our Game Portfolio** section with working category filters (`All`, `Video Slots`, `Instant Win`, `Crash`).
+Because the **Gamelist** layout pulls directly from this catalog, editors never have to rebuild game cards manually when a new title ships. Flipping a game from Draft to Published automatically surfaces it in the **Our Game Portfolio** section with working category filters.
 
 ![Public Bets2win game portfolio showing category tabs and published game cards](./images/b2w-web-gamelist.webp)
 
@@ -124,11 +109,11 @@ Each title also opens a dedicated **Game Detail** page across desktop and mobile
 
 ---
 
-## 7. Global Branding, Compliance, and the Footer
+## Global Branding, Compliance, and the Footer
 
 Some content belongs to the whole website rather than a single page. The **Site settings** screen centralizes global identity and fallback metadata:
 
-- **Site title**, **Title template** (for example, `%s | Bets2win`), and **Default Site description** for search engines.
+- **Site title**, **Title template** (for example, `%s | Bets2win`, mimicking Next.js's absolute meta settings), and **Default Site description** for search engines.
 - Upload slots for the shared **Logo**, **Favicon**, and **Default OG Image**.
 - Compliance controls, including where the **age verification popup** should trigger (such as right before clicking **Play demo**).
 - A rich-text **Credits** line displayed at the bottom of the footer.
@@ -137,7 +122,7 @@ Some content belongs to the whole website rather than a single page. The **Site 
 
 ---
 
-## 8. Performance & Lighthouse Scores
+## Performance & Lighthouse Scores
 
 A CMS-driven site only feels great if the public frontend stays fast as content grows. Here are the Google PageSpeed Insights (Lighthouse) results for [bets2win.in](https://bets2win.in/), captured right after release—so these aren't the final, fully tuned numbers yet:
 
@@ -148,7 +133,7 @@ A CMS-driven site only feels great if the public frontend stays fast as content 
 
 ---
 
-## 9. What Made This Approach Work
+## What Made This Approach Work
 
 Looking back at building Bets2win, a few product choices mattered far more than any single piece of technology behind the scenes:
 
@@ -160,7 +145,7 @@ Looking back at building Bets2win, a few product choices mattered far more than 
 
 ---
 
-## 10. Summary
+## Summary
 
 - Bets2win pairs an **admin control room** (Platform + CMS) with a sleek public showcase driven almost entirely by structured content.
 - Pages are built from **ordered, toggleable layouts**—Feature Card, Gamelist, Features, Rich Text, Hero, and Grid—picked visually and rearranged with drag and drop.
@@ -171,6 +156,6 @@ Looking back at building Bets2win, a few product choices mattered far more than 
 
 ---
 
-## 11. Conclusion
+## Conclusion
 
 Building Bets2win taught me that the best CMS is not the one with the most knobs—it is the one that makes the right layout the easiest choice. By giving teams visual building blocks, smart links, safe deletion, and a single source of truth for games and branding, the site stays fast to update long after launch day.

@@ -1,25 +1,38 @@
 # Hi, I'm Rishav
-**Software engineer**
+**Software Engineer**
 
-[GitHub (Personal)](https://github.com/rishavxyz) | [GitHub (Work)](https://github.com/Rishav-Redapple) | [Lambda Calculus Playground](https://rishavxyz.github.io/lambdac)
+<div data-links-on="html">
+
+[Gmail](mailto:rishav.m.19.02@gmail.com) | [GitHub (Personal)](https://github.com/rishavxyz) | [GitHub (Work)](https://github.com/Rishav-Redapple) | [LinkedIn](https://linkedin.com/in/rishavxyz)
+
+</div>
+
+<div data-links-on="print">
+
+[rishavxyz.github.io](https://rishavxyz.github.io/) &nbsp; | &nbsp; [rishav.m.19.02@gmail.com](mailto:rishav.m.19.02@gmail.com)
+
+[github.com/rishavxyz (personal)](https://github.com/rishavxyz) &nbsp; | &nbsp; [github.com/Rishav-Redapple (work)](https://github.com/Rishav-Redapple) &nbsp; | &nbsp; [linkedin.com/in/rishavxyz](https://linkedin.com/in/rishavxyz)
+
+</div>
 
 ---
 
 I'm a software engineer with 2 years of experience building web applications and backend systems. Primarily focused on TypeScript, and Next.js, with hands-on experience in API design, database-backed systems, authentication, performance optimization, and security. Outside product work, I build developer tools and explore functional programming, parsers, and LLM workflows and token optimizations.
 
+<!-- bloglist:first -->
 
 ## Experience
 
 **Web Developer @ Red Apple Technologies Pvt. Ltd. | *Jan 2025 - Present***
 
-### Bets2Win — B2B showcase for the company's games and remote gaming server (RGS)
+### Bets2Win — B2B showcase for the company's games and remote gaming server
 
 *Tech Stack: Next.js, React, Hono, Drizzle ORM, PostgreSQL, TypeScript, Zod, shadcn/ui, Sharp, Motion*
 
 - Built a Turborepo monorepo spanning the public website, admin CMS, backend API, and shared schemas, enabling content and site-setting changes without application redeployments.
 - Designed a server-rendered, content-driven CMS with reusable block layouts, end-to-end typed Hono RPC, shared Zod validation, versioned cache invalidation, and rate-limited APIs.
 - Implemented structured rich-text rendering from Lexical AST nodes rather than raw string manipulation; built a content-addressed Sharp upload pipeline with LQIP and responsive image assets.
-- Delivered an accessible admin experience and polished public UI; the site was indexed by Google within a month and achieved desktop Lighthouse scores of 96 Performance, 98 Accessibility, 96 Best Practices, and 92 SEO, with 0 CLS in the measured run.
+- Delivered an accessible admin experience and polished public UI; the site was indexed by Google within a month and achieved desktop Lighthouse scores of 91 Performance, 98 Accessibility, 96 Best Practices, and 92 SEO, with 0 CLS in the measured run.
 
 ### Playzhub — Gaming platform web frontend and administration
 
@@ -28,7 +41,7 @@ I'm a software engineer with 2 years of experience building web applications and
 - Refactored a legacy, untested Next.js application by decomposing monolithic components, extracting nine header modals, and introducing lazy-loaded modules and shared request caching.
 - Improved loading performance through SWR and module-level caching with TTLs, in-flight request deduplication, and image optimization; reduced CLS to 0.03, raised Lighthouse Performance from 18 to 57, and approximately halved backend load.
 - Resolved recurring production issues across OTP/OAuth authentication, onboarding, persisted Redux state, and cache isolation, using defensive token gating and live API state to prevent stale UI and unnecessary unauthorized requests.
-- Identified and remediated a long-standing admin password-reset authentication bypass by introducing OTP and single-use token verification, rate-limiting safeguards, and audit visibility for suspicious activity.
+- Hardened admin password reset with two-step OTP and single-use token verification, rate-limiting safeguards, and audit visibility for suspicious activity.
 - Contributed to product and release architecture, including influencer campaign attribution and payout rules, tier/points progression, three-level admin RBAC with JWT role claims, feature flags, semantic-version release tags, and a cherry-pick hotfix workflow.
 
 ### Playzhub Influencer Dashboard — Creator campaign, analytics, and payouts portal

@@ -1,6 +1,9 @@
 import { rm, stat } from 'node:fs/promises'
 
 import type { BlogMetadata, PageMetadata } from './cli'
+import { BlogCard, BlogCardMini } from './template/blog-card'
+import { EmptyCard } from './template/empty-card'
+import { Page } from './template/page'
 import * as utils from './utils'
 
 const SITE_URL = 'https://rishavxyz.github.io'
@@ -10,6 +13,7 @@ export const DIRS = {
   BUILD: 'live',
   PAGES: 'content/pages',
   BLOGS: 'content/blogs',
+  IMG: 'images',
   TEMPLATE: 'template',
   CSS: 'css',
   ASSETS: 'assets',
@@ -180,7 +184,13 @@ async function getNavLinks(): utils.IOResult<NavLink[]> {
   return utils.Ok(links)
 }
 
-async function buildPages(css: string, navlinks: NavLink[]): utils.IOResult<number> {
+const BLOGLIST_FIRST = '<!-- bloglist:first -->'
+
+async function buildPages(
+  css: string,
+  navlinks: NavLink[],
+  blogs: BlogItem[],
+): utils.IOResult<number> {
   const globs = await utils.readglob<PageMetadata>(DIRS.PAGES, 'metadata.json')
   const navlinkHtml = genNavLinks(navlinks)
   const copyright = utils.genCC()
@@ -193,23 +203,36 @@ async function buildPages(css: string, navlinks: NavLink[]): utils.IOResult<numb
       const readRes = await utils.read(readmePath, 'text')
       if (!readRes.ok) return readRes
 
-      const html = utils.md2html(readRes.value, { headings: true })
+      let md = readRes.value
+      if (md.includes(BLOGLIST_FIRST)) {
+        const latest = blogs[0]
+        const snippet = latest
+          ? `\n\n<div class="blog-list">\n${BlogCardMini({
+              route: `/blogs/${latest.slug}/`,
+              title: latest.title,
+              datetime: latest.at,
+              date: utils.fdate(latest.at),
+            })}\n</div>`
+          : ''
+        md = md.replace(BLOGLIST_FIRST, snippet)
+      }
+
+      const html = utils.md2html(md, { headings: true })
       dir = utils.ishome(fc.data) ? '/' : dir
 
-      const pageHtmlRes = await utils.genHtmlPage({
-        '%%sitename%%': SITE_NAME,
-        '%%css%%': css,
-        '%%seo%%': genSeo(fc.data),
-        '%%content%%': html,
-        '%%navlinks%%': navlinkHtml,
-        '%%copyright%%': copyright,
+      const pageHtml = Page({
+        sitename: SITE_NAME,
+        css,
+        seo: genSeo(fc.data),
+        content: html,
+        navlinks: navlinkHtml,
+        copyright,
       })
-      if (!pageHtmlRes.ok) return pageHtmlRes
 
       return utils.write({
         name: utils.fjoin(DIRS.BUILD, dir, 'index.html'),
         type: 'text',
-        data: utils.htmlpp(pageHtmlRes.value),
+        data: utils.htmlpp(pageHtml),
       })
     })
 
@@ -249,15 +272,14 @@ async function buildBlogs(css: string, navlinks: NavLink[], blogs: BlogItem[]): 
       `</p>`,
     ].join('\n')
 
-    const postHtmlRes = await utils.genHtmlPage({
-      '%%sitename%%': SITE_NAME,
-      '%%css%%': css,
-      '%%seo%%': genSeo({ ...blog, slug: utils.fjoin('blogs', blog.slug) }),
-      '%%content%%': content,
-      '%%navlinks%%': navlinkHtml,
-      '%%copyright%%': copyright,
+    const postRawHtml = Page({
+      sitename: SITE_NAME,
+      css,
+      seo: genSeo({ ...blog, slug: utils.fjoin('blogs', blog.slug) }),
+      content,
+      navlinks: navlinkHtml,
+      copyright,
     })
-    if (!postHtmlRes.ok) return postHtmlRes
 
     const date = utils.fdate(blog.at)
     const meta = [
@@ -270,7 +292,7 @@ async function buildBlogs(css: string, navlinks: NavLink[], blogs: BlogItem[]): 
       `</p>`,
     ].join('')
 
-    const postHtml = utils.htmlpp(postHtmlRes.value, {
+    const postHtml = utils.htmlpp(postRawHtml, {
       'section.blog h1': {
         // there must be only one h1 per blog
         element(h1) {
@@ -286,17 +308,18 @@ async function buildBlogs(css: string, navlinks: NavLink[], blogs: BlogItem[]): 
     })
     if (!writeRes.ok) return writeRes
 
-    const cardRes = await utils.genBlogCard({
-      '%%route%%': `/blogs/${blog.slug}/`,
-      '%%title%%': utils.esc(blog.title),
-      '%%datetime%%': blog.at,
-      '%%date%%': utils.fdate(blog.at),
-      '%%excerpt%%': utils.esc(blog.excerpt),
-      '%%category%%': blog.category ? `#${utils.esc(blog.category)}` : '',
-    })
-    if (!cardRes.ok) return cardRes
+    const card = String(
+      BlogCard({
+        route: `/blogs/${blog.slug}/`,
+        title: blog.title,
+        datetime: blog.at,
+        date: utils.fdate(blog.at),
+        excerpt: blog.excerpt,
+        category: blog.category,
+      }),
+    )
 
-    return utils.Ok({ bytes: writeRes.value, card: cardRes.value })
+    return utils.Ok({ bytes: writeRes.value, card })
   })
 
   const blogResults = await Promise.all(blogTasks)
@@ -305,44 +328,60 @@ async function buildBlogs(css: string, navlinks: NavLink[], blogs: BlogItem[]): 
 
   const cards = oks.map((o) => o.card)
   const listContent = `<section class="blog-list grid">\n${cards.join('\n')}\n</section>`
-  const blogsIndexHtmlRes = await utils.genHtmlPage({
-    '%%sitename%%': SITE_NAME,
-    '%%css%%': css,
-    '%%seo%%': genSeo({
+  const blogsIndexHtml = Page({
+    sitename: SITE_NAME,
+    css,
+    seo: genSeo({
       title: 'Blogs',
       excerpt: 'Articles no one is interested and mostly generated by AI.',
       slug: '/blogs',
     }),
-    '%%content%%': listContent,
-    '%%navlinks%%': navlinkHtml,
-    '%%copyright%%': copyright,
+    content: listContent,
+    navlinks: navlinkHtml,
+    copyright,
   })
-  if (!blogsIndexHtmlRes.ok) return blogsIndexHtmlRes
 
   const indexWriteRes = await utils.write({
     name: utils.fjoin(DIRS.BUILD, 'blogs', 'index.html'),
     type: 'text',
-    data: blogsIndexHtmlRes.value,
+    data: blogsIndexHtml,
   })
   if (!indexWriteRes.ok) return indexWriteRes
 
   return utils.Ok(oks.length + 1)
 }
 
-async function buildBlogImages(blogs: BlogItem[]): utils.IOResult<number> {
+async function buildImages(blogs: BlogItem[]): utils.IOResult<number> {
+  const pageGlobs = await utils.readglob<PageMetadata>(DIRS.PAGES, 'metadata.json')
+  const pairs = [
+    ...pageGlobs
+      .filter((it) => !it.data.draft)
+      .map((fc) => {
+        const dir = utils.dirname(fc.name)
+        const destSubdir = utils.ishome(fc.data) ? '/' : dir
+        return {
+          src: utils.fjoin(DIRS.PAGES, dir, 'images'),
+          dest: utils.fjoin(DIRS.BUILD, destSubdir, 'images'),
+        }
+      }),
+    ...blogs.map((blog) => ({
+      src: utils.fjoin(DIRS.BLOGS, blog.dir, 'images'),
+      dest: utils.fjoin(DIRS.BUILD, 'blogs', blog.slug, 'images'),
+    })),
+  ]
+
   const copyOps: utils.IOResult<number>[] = []
   const glob = new Bun.Glob('**/*')
 
-  for (const blog of blogs) {
-    const srcDir = utils.fjoin(DIRS.BLOGS, blog.dir, 'images')
-    const statRes = await utils.unwrap(() => stat(srcDir))
-    if (!statRes.ok || !statRes.value.isDirectory()) continue
-
-    const destDir = utils.fjoin(DIRS.BUILD, 'blogs', blog.slug, 'images')
-    for await (const rel of glob.scan(srcDir)) {
-      copyOps.push(utils.copy(utils.fjoin(srcDir, rel), utils.fjoin(destDir, rel)))
-    }
-  }
+  await Promise.all(
+    pairs.map(async ({ src, dest }) => {
+      const statRes = await utils.unwrap(() => stat(src))
+      if (!statRes.ok || !statRes.value.isDirectory()) return
+      for await (const rel of glob.scan(src)) {
+        copyOps.push(utils.copy(utils.fjoin(src, rel), utils.fjoin(dest, rel)))
+      }
+    }),
+  )
 
   const results = await Promise.all(copyOps)
   const [oks, errs] = utils.partition(results)
@@ -353,31 +392,31 @@ async function buildBlogImages(blogs: BlogItem[]): utils.IOResult<number> {
 async function build404(css: string, navlinks: NavLink[]): utils.IOResult<number> {
   const navlinkHtml = genNavLinks(navlinks)
   const copyright = utils.genCC()
-  const emptyCardRes = await utils.genEmptyCard({
-    '%%title%%': `You're lost? How!?`,
-    '%%description%%': `This site has only ${navlinks.length} pages, and you're lost in here? That's brilliant ese!`,
-  })
-  if (!emptyCardRes.ok) return emptyCardRes
+  const emptyCard = String(
+    EmptyCard({
+      title: `You're lost? How!?`,
+      description: `This site has only ${navlinks.length} pages, and you're lost in here? That's brilliant ese!`,
+    }),
+  )
 
-  const html404Res = await utils.genHtmlPage({
-    '%%sitename%%': SITE_NAME,
-    '%%css%%': css,
-    '%%seo%%': genSeo({
+  const html404 = Page({
+    sitename: SITE_NAME,
+    css,
+    seo: genSeo({
       title: `404 • You're lost`,
       slug: '/404',
       excerpt: 'Page not found',
       draft: true,
     }),
-    '%%content%%': emptyCardRes.value,
-    '%%navlinks%%': navlinkHtml,
-    '%%copyright%%': copyright,
+    content: emptyCard,
+    navlinks: navlinkHtml,
+    copyright,
   })
-  if (!html404Res.ok) return html404Res
 
   return utils.write({
     name: utils.fjoin(DIRS.BUILD, '404.html'),
     type: 'text',
-    data: html404Res.value,
+    data: html404,
   })
 }
 
@@ -547,15 +586,15 @@ const pipeline: Pipeline = {
     if (res.ok) ctx.navlinks = res.value
     return res
   },
-  'building pages': (ctx) => buildPages(ctx.css, ctx.navlinks),
-  'building 404 page': (ctx) => build404(ctx.css, ctx.navlinks),
-  'building blogs': async (ctx) => {
+  'gathering blogs': async (ctx) => {
     const blogsRes = await getBlogs()
-    if (!blogsRes.ok) return blogsRes
-    ctx.blogs = blogsRes.value
-    return await buildBlogs(ctx.css, ctx.navlinks, ctx.blogs)
+    if (blogsRes.ok) ctx.blogs = blogsRes.value
+    return blogsRes
   },
-  'building blog images': (ctx) => buildBlogImages(ctx.blogs),
+  'building pages': (ctx) => buildPages(ctx.css, ctx.navlinks, ctx.blogs),
+  'building 404 page': (ctx) => build404(ctx.css, ctx.navlinks),
+  'building blogs': (ctx) => buildBlogs(ctx.css, ctx.navlinks, ctx.blogs),
+  'building images': (ctx) => buildImages(ctx.blogs),
   'building rss feed': (ctx) => buildRSS(ctx.blogs),
   'building sitemap': (ctx) => buildSitemap(ctx.navlinks, ctx.blogs),
   'building misc files': buildMiscFiles,
