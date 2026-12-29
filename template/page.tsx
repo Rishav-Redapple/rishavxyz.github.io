@@ -102,14 +102,16 @@ const resumePrintScript = `
       window.print()
     }
 
-    document.querySelector('[data-print-resume]').addEventListener('click', (e) => {
-      e.preventDefault()
-      if (isHome) {
-        printResume()
-        return
-      }
-      const next = '/?print-resume&then-goto=' + encodeURIComponent(path + location.search + location.hash)
-      location.assign(next)
+    document.querySelectorAll('[data-print-resume]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault()
+        if (isHome) {
+          printResume()
+          return
+        }
+        const next = '/?print-resume&then-goto=' + encodeURIComponent(path + location.search + location.hash)
+        location.assign(next)
+      })
     })
 
     const sp = new URLSearchParams(location.search)
